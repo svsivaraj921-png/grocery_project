@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+
+<html>
+
+<body>
+
+<h1>Add Product</h1>
+
+<form method="POST">
+
+{% csrf_token %}
+
+<select name="category">
+
+{% for c in category %}
+
+<option value="{{c.id}}">
+
+{{c.name}}
+
+</option>
+
+{% endfor %}
+
+</select>
+
+<br><br>
+
+<input
+name="name"
+placeholder="Name">
+
+<br><br>
+
+<input
+name="buy_price"
+placeholder="Buy Price">
+
+<br><br>
+
+<input
+name="sell_price"
+placeholder="Sell Price">
+
+<br><br>
+
+<input
+name="quantity"
+placeholder="Quantity">
+
+<br><br>
+
+<button>
+
+Save
+
+</button>
+
+</form>
+
+<hr>
+
+<form>
+
+<input
+name="search"
+placeholder="Search Product">
+
+<button>
+
+Search
+
+</button>
+
+</form>
+
+<br>
+
+<h1>Product List</h1>
+
+{% for i in products %}
+
+<h3>{{i.name}}</h3>
+
+<p>
+
+Category :
+{{i.category}}
+
+</p>
+
+<p>
+
+Buy Price :
+₹{{i.buy_price}}
+
+</p>
+
+<p>
+
+Sell Price :
+₹{{i.sell_price}}
+
+</p>
+
+<p>
+
+Stock :
+{{i.quantity}}
+
+</p>
+
+<a href="/edit/{{i.id}}">
+
+Edit
+
+</a>
+
+<br><br>
+
+<a href="/delete/{{i.id}}">
+
+Delete
+
+</a>
+
+<hr>
+
+{% endfor %}
+
+</body>
+
+</html>

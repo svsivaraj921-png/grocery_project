@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+
+<html>
+
+<body>
+
+<h1>
+
+Edit Product
+
+</h1>
+
+<form method="POST">
+
+{% csrf_token %}
+
+<input
+name="name"
+value="{{item.name}}">
+
+<br><br>
+
+<input
+name="price"
+value="{{item.price}}">
+
+<br><br>
+
+<input
+name="quantity"
+value="{{item.quantity}}">
+
+<br><br>
+
+<button>
+
+Update
+
+</button>
+
+</form>
+
+</body>
+
+</html>

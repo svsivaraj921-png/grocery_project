@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+
+<html>
+
+<body>
+
+<h1>
+
+Invoices
+
+</h1>
+
+<hr>
+
+{% for i in invoice %}
+
+<h3>
+
+Customer :
+
+{{i.customer}}
+
+</h3>
+
+<p>
+
+Product :
+
+{{i.sale.product}}
+
+</p>
+
+<p>
+
+Qty :
+
+{{i.sale.quantity}}
+
+</p>
+
+<p>
+
+Total :
+
+₹{{i.total}}
+
+</p>
+
+<p>
+
+Date :
+
+{{i.created}}
+
+</p>
+
+<hr>
+
+{% endfor %}
+
+</body>
+
+</html>

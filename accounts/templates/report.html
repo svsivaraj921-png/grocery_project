@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+
+<html>
+
+<body>
+
+<h1>
+
+Sales Report
+
+</h1>
+
+<hr>
+
+{% for i in sales %}
+
+<h3>
+
+{{i.product}}
+
+</h3>
+
+<p>
+
+Quantity :
+
+{{i.quantity}}
+
+</p>
+
+<p>
+
+Date :
+
+{{i.created}}
+
+</p>
+
+<hr>
+
+{% endfor %}
+
+</body>
+
+</html>
