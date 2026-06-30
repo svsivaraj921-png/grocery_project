@@ -1,61 +1,58 @@
-<!DOCTYPE html>
+{% extends 'base.html' %}
 
-<html>
+{% block content %}
 
-<body>
+<h2 class="mb-4">Inventory Dashboard</h2>
 
-<h1>
+<div class="row">
 
-Inventory Dashboard
+    <div class="col-md-3 mb-3">
+        <div class="card bg-primary text-white">
+            <div class="card-body">
+                <h5>Products</h5>
+                <h2>{{product}}</h2>
+            </div>
+        </div>
+    </div>
 
-</h1>
+    <div class="col-md-3 mb-3">
+        <div class="card bg-success text-white">
+            <div class="card-body">
+                <h5>Categories</h5>
+                <h2>{{category}}</h2>
+            </div>
+        </div>
+    </div>
 
-<hr>
+    <div class="col-md-3 mb-3">
+        <div class="card bg-warning text-dark">
+            <div class="card-body">
+                <h5>Stock</h5>
+                <h2>{{stock}}</h2>
+            </div>
+        </div>
+    </div>
 
-<h2>
+    <div class="col-md-3 mb-3">
+        <div class="card bg-danger text-white">
+            <div class="card-body">
+                <h5>Low Stock</h5>
+                <h2>{{low_stock}}</h2>
+            </div>
+        </div>
+    </div>
 
-Products :
-{{product}}
+</div>
 
-</h2>
+<div class="card mt-3">
+    <div class="card-body">
+        <h4>Profit</h4>
+        <h2>₹{{profit}}</h2>
+    </div>
+</div>
 
-<h2>
-
-Category :
-{{category}}
-
-</h2>
-
-<h2>
-
-Stock :
-{{stock}}
-
-</h2>
-
-<h2>
-
-Low Stock :
-{{low_stock}}
-
-</h2>
-
-<h2>
-
-Profit :
-
-₹{{profit}}
-
-</h2>
-
-<br>
-
-<a href="/products/">
-
-Open Products
-
+<a href="/products/" class="btn btn-dark mt-4">
+    Open Products
 </a>
 
-</body>
-
-</html>
+{% endblock %}

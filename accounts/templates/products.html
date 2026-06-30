@@ -1,16 +1,16 @@
-<!DOCTYPE html>
+{% extends 'base.html' %}
 
-<html>
+{% block content %}
 
-<body>
+<h2 class="mb-4">Product Management</h2>
 
-<h1>Add Product</h1>
-
-<form method="POST">
+<form method="POST" class="card p-4 shadow">
 
 {% csrf_token %}
 
-<select name="category">
+<select
+name="category"
+class="form-select">
 
 {% for c in category %}
 
@@ -28,32 +28,34 @@
 
 <input
 name="name"
-placeholder="Name">
+placeholder="Product Name"
+class="form-control">
 
 <br><br>
 
 <input
 name="buy_price"
-placeholder="Buy Price">
+placeholder="Buy Price"
+class="form-control">
 
 <br><br>
 
 <input
 name="sell_price"
-placeholder="Sell Price">
+placeholder="Sell Price"
+class="form-control">
 
 <br><br>
 
 <input
 name="quantity"
-placeholder="Quantity">
+placeholder="Quantity"
+class="form-control">
 
 <br><br>
 
-<button>
-
-Save
-
+<button class="btn btn-success">
+    Save Product
 </button>
 
 </form>
@@ -78,56 +80,58 @@ Search
 
 <h1>Product List</h1>
 
-{% for i in products %}
+<h2 class="mt-5 mb-3">Product List</h2>
 
-<h3>{{i.name}}</h3>
+<table class="table table-bordered table-hover">
 
-<p>
+    <thead class="table-dark">
 
-Category :
-{{i.category}}
+        <tr>
 
-</p>
+            <th>Product</th>
+            <th>Category</th>
+            <th>Buy Price</th>
+            <th>Sell Price</th>
+            <th>Stock</th>
+            <th>Action</th>
 
-<p>
+        </tr>
 
-Buy Price :
-₹{{i.buy_price}}
+    </thead>
 
-</p>
+    <tbody>
 
-<p>
+    {% for i in products %}
 
-Sell Price :
-₹{{i.sell_price}}
+        <tr>
 
-</p>
+            <td>{{i.name}}</td>
 
-<p>
+            <td>{{i.category}}</td>
 
-Stock :
-{{i.quantity}}
+            <td>₹{{i.buy_price}}</td>
 
-</p>
+            <td>₹{{i.sell_price}}</td>
 
-<a href="/edit/{{i.id}}">
+            <td>{{i.quantity}}</td>
 
-Edit
+            <td>
 
-</a>
+                <a href="/edit/{{i.id}}" class="btn btn-primary btn-sm">
+                    Edit
+                </a>
 
-<br><br>
+                <a href="/delete/{{i.id}}" class="btn btn-danger btn-sm">
+                    Delete
+                </a>
 
-<a href="/delete/{{i.id}}">
+            </td>
 
-Delete
+        </tr>
 
-</a>
+    {% endfor %}
 
-<hr>
+    </tbody>
 
-{% endfor %}
-
-</body>
-
-</html>
+</table>
+{% endblock %}
